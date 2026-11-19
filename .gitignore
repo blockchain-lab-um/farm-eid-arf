@@ -1,0 +1,19 @@
+# MkDocs build output
+site/
+
+# Python
+.venv/
+venv/
+__pycache__/
+
+# Working material kept out of the published repository
+*.pptx
+*.pdf
+~$*
+HANDOVER.md
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

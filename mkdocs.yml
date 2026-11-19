@@ -1,0 +1,87 @@
+site_name: AFDIS Farm eID — Architecture and Reference Framework (draft)
+site_description: >-
+  Draft Architecture and Reference Framework (ARF) for the AFDIS Farm eID,
+  a sector-specific profile of the EUDI ARF and eIDAS 2.0 for agricultural holdings.
+site_author: Blockchain Lab:UM, University of Maribor
+repo_name: blockchain-lab-um/farm-eid-arf
+repo_url: https://github.com/blockchain-lab-um/farm-eid-arf
+edit_uri: edit/main/docs/
+copyright: Draft for discussion · Blockchain Lab:UM, University of Maribor
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - toc.follow
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.tabs.link
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: green
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: green
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  icon:
+    repo: fontawesome/brands/github
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+plugins:
+  - search
+
+nav:
+  - Home: index.md
+  - ARF main document:
+      - 1. Introduction: arf/01-introduction.md
+      - 2. Use cases: arf/02-use-cases.md
+      - 3. Roles and identity model: arf/03-roles-and-identity-model.md
+      - 4. The Farm eID attestation: arf/04-farm-eid-attestation.md
+      - 5. Architecture: arf/05-architecture.md
+      - 6. Agricultural semantics: arf/06-agri-semantics.md
+      - 7. Lifecycle: arf/07-lifecycle.md
+      - 8. Trust and governance: arf/08-trust-and-governance.md
+      - 9. Reference workflows: arf/09-workflows.md
+      - 10. Relation to the EUDI ARF: arf/10-relation-to-eudi-arf.md
+  - Annexes:
+      - "Annex 1: Glossary": annexes/annex-1-glossary.md
+      - "Annex 2: High-level requirements": annexes/annex-2-high-level-requirements.md
+      - "Annex 3: Farm eID attestation rulebook": annexes/annex-3-attestation-rulebook.md
+      - "Annex 4: Decision register": annexes/annex-4-decision-register.md
+      - "Annex 5: Open questions": annexes/annex-5-open-questions.md
