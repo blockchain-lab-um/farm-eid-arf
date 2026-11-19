@@ -3,6 +3,7 @@ site_description: >-
   Draft Architecture and Reference Framework (ARF) for the AFDIS Farm eID,
   a sector-specific profile of the EUDI ARF and eIDAS 2.0 for agricultural holdings.
 site_author: Blockchain Lab:UM, University of Maribor
+site_url: https://blockchain-lab-um.github.io/farm-eid-arf/
 repo_name: blockchain-lab-um/farm-eid-arf
 repo_url: https://github.com/blockchain-lab-um/farm-eid-arf
 edit_uri: edit/main/docs/

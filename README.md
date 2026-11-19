@@ -18,7 +18,11 @@ The Farm eID ARF is a **sector-specific profile of the EUDI Architecture and Ref
 | Annex 4 — Decision register | [`docs/annexes/annex-4-decision-register.md`](docs/annexes/annex-4-decision-register.md) |
 | Annex 5 — Open questions | [`docs/annexes/annex-5-open-questions.md`](docs/annexes/annex-5-open-questions.md) |
 
-## Reading the site locally
+## Reading the site
+
+Published site: <https://blockchain-lab-um.github.io/farm-eid-arf/> (rebuilt on every push to `main`).
+
+To read it locally:
 
 The documentation is built with [MkDocs](https://www.mkdocs.org/) and the [Material](https://squidfunk.github.io/mkdocs-material/) theme. Diagrams are written in Mermaid inside the Markdown files.
 
