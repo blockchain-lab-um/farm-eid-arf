@@ -6,7 +6,9 @@ site_author: Blockchain Lab:UM, University of Maribor
 repo_name: blockchain-lab-um/farm-eid-arf
 repo_url: https://github.com/blockchain-lab-um/farm-eid-arf
 edit_uri: edit/main/docs/
-copyright: Draft for discussion · Blockchain Lab:UM, University of Maribor
+copyright: >-
+  Draft for discussion · Blockchain Lab:UM, University of Maribor ·
+  Text licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
 
 theme:
   name: material

@@ -32,6 +32,10 @@ mkdocs serve
 
 Then open <http://127.0.0.1:8000>. `mkdocs build` writes a static site to `site/`.
 
+## Licence
+
+The text of this Architecture and Reference Framework is licensed under the [Creative Commons Attribution 4.0 International licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See [`LICENSE`](LICENSE).
+
 ## Authors
 
 Blockchain Lab:UM, Faculty of Electrical Engineering and Computer Science, University of Maribor, as subcontractor to ITC – Innovation Technology Cluster (Murska Sobota), within the AFDIS partnership.
