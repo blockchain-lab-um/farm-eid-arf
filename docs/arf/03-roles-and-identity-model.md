@@ -8,16 +8,16 @@ Three subjects are kept distinct:
 |---|---|---|---|
 | Natural-person farmer | **PID** | EUDI Wallet | Member State PID provider |
 | Business farmer (legal entity) | **EBWOID** (EUID where applicable) | European Business Wallet (EBW) | QTSP or public-sector body, from business registers |
-| Farm (agricultural holding) and its fields | **Farm eID** (`farm_id`, `fields[]`) | The holder's EUDI Wallet or EBW | Authorised national agricultural authority, as PubEAA |
+| Farm (agricultural holding) and its fields | **Digital Farm ID** (`farm_id`, `fields[]`) | The holder's EUDI Wallet or EBW | Authorised national agricultural authority, as PubEAA |
 
-The Farm eID identifies **the farm**, not the farmer and not a single field. The farmer identifier stays in the PID or EBWOID.
+The Digital Farm ID identifies **the farm**, not the farmer and not a single field. The farmer identifier stays in the PID or EBWOID.
 
 ## 3.2 Farmer, farms and wallets
 
-A farmer may hold farms personally, through a company, or both. Each farm (holding) has exactly one Farm eID, issued to the **holder of the holding**:
+A farmer may hold farms personally, through a company, or both. Each farm (holding) has exactly one Digital Farm ID, issued to the **holder of the holding**:
 
-- a holding held by a **natural person** → Farm eID in that person's **EUDI Wallet**, bound via PID;
-- a holding held by a **business** → Farm eID in the company's **EBW**, bound via EBWOID.
+- a holding held by a **natural person** → Digital Farm ID in that person's **EUDI Wallet**, bound via PID;
+- a holding held by a **business** → Digital Farm ID in the company's **EBW**, bound via EBWOID.
 
 An EBW is always operated by natural persons — the owner or a legal representative — who authenticate with their own EUDI Wallet (PID).
 
@@ -32,9 +32,9 @@ flowchart LR
     F --> EW
     F --> EBW
     EW -. "logs in with PID as<br/>owner / legal representative" .-> EBW
-    EW -->|Farm eID| FA
-    EBW -->|Farm eID| FB
-    EBW -->|Farm eID| FC
+    EW -->|Digital Farm ID| FA
+    EBW -->|Digital Farm ID| FB
+    EBW -->|Digital Farm ID| FC
 ```
 
 !!! question "Open question"
@@ -63,7 +63,7 @@ flowchart LR
         direction LR
         R1["Fields<br/>e.g. GERK units"] --> R2["Holding<br/>e.g. KMG-MID 100234567"] --> R3["Holder<br/>person or company"]
     end
-    subgraph FarmEID["Farm eID (signed by the issuer)"]
+    subgraph FarmEID["Digital Farm ID (signed by the issuer)"]
         direction LR
         C1["fields[]<br/>field_id + registry_ref"]
         C2["farm_id + holding_nr"]
@@ -74,13 +74,13 @@ flowchart LR
     R3 -.-> C3
 ```
 
-A verifier cannot query 27 national registers, and a holding may have several members, so the issuer states the result once, signed. Any change of fields or holder leads to a reissued Farm eID ([chapter 7](07-lifecycle.md)).
+A verifier cannot query 27 national registers, and a holding may have several members, so the issuer states the result once, signed. Any change of fields or holder leads to a reissued Digital Farm ID ([chapter 7](07-lifecycle.md)).
 
 ## 3.5 Two bindings
 
 | Binding | When | How | Proves |
 |---|---|---|---|
 | **Identity binding** | At issuance | The issuer authenticates the farmer with PID or EBWOID, resolves the holding, and writes `farmer_binding` | Which holder the farm belongs to |
-| **Holder binding** | At presentation | The Farm eID is bound to a wallet key (`cnf`); the wallet signs the presentation with it | That the presenter controls the credential |
+| **Holder binding** | At presentation | The Digital Farm ID is bound to a wallet key (`cnf`); the wallet signs the presentation with it | That the presenter controls the credential |
 
 Both are needed: key control alone does not prove entitlement (EUDI ARF ACP_01–07), and `farmer_binding` alone could be replayed. For a natural person, `farmer_binding` should avoid embedding national personal identifiers; its exact content is open ([Annex 5, Q4](../annexes/annex-5-open-questions.md)).

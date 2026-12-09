@@ -1,4 +1,4 @@
-# Annex 3 — Farm eID attestation rulebook (draft)
+# Annex 3 — Digital Farm ID attestation rulebook (draft)
 
 This annex follows the structure of EUDI attestation rulebooks. It is a first draft for discussion.
 
@@ -6,11 +6,11 @@ This annex follows the structure of EUDI attestation rulebooks. It is a first dr
 
 | Item | Value |
 |---|---|
-| Attestation name | AFDIS Farm eID |
+| Attestation name | AFDIS Digital Farm ID |
 | Version | 1 (draft) |
 | Category | PubEAA (plain EAA for prototypes only) |
 | Format | SD-JWT VC |
-| `vct` | `urn:eu:afdis:farm-eid:1` |
+| `vct` | `urn:eu:afdis:digital-farm-id:1` |
 | Issuer | National agricultural authority authorised under the AFDIS scheme |
 | Holder | Holder of the agricultural holding (EUDI Wallet or EBW) |
 | Validity | At most one year; reissued on any change |
@@ -45,7 +45,7 @@ This annex follows the structure of EUDI attestation rulebooks. It is a first dr
 ## A3.4 Farmer binding
 
 - **Business holder:** `identity_scheme = "EBWOID"`, `identity_reference` = the EBWOID identifier (EUID where applicable). Mandatory, because an EBW may be used by several natural persons.
-- **Natural-person holder:** `identity_scheme = "PID"`. Whether an `identity_reference` is included, and what it contains, is open. A proposal under discussion is to omit it and rely on a combined presentation of PID and Farm eID from the same wallet, so that national personal identifiers are not embedded in the Farm eID.
+- **Natural-person holder:** `identity_scheme = "PID"`. Whether an `identity_reference` is included, and what it contains, is open. A proposal under discussion is to omit it and rely on a combined presentation of PID and Digital Farm ID from the same wallet, so that national personal identifiers are not embedded in the Digital Farm ID.
 
 ## A3.5 Disclosure rules
 
@@ -61,4 +61,4 @@ The JSON-LD context and vocabulary for this `vct` version are published in the A
 
 ## A3.7 Example
 
-See [chapter 4.4](../arf/04-farm-eid-attestation.md#44-example-payload).
+See [chapter 4.4](../arf/04-digital-farm-id-attestation.md#44-example-payload).

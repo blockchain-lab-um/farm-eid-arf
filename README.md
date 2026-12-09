@@ -1,10 +1,10 @@
-# AFDIS Farm eID — Architecture and Reference Framework (draft)
+# AFDIS Digital Farm ID — Architecture and Reference Framework (draft)
 
-> **Status: draft for discussion (v0.1-draft).** Nothing in this repository is normative or adopted. Statuses such as *Agreed* or *Recommended* are design positions of the AFDIS Farm eID discussion, not EU requirements.
+> **Status: draft for discussion (v0.2-draft).** Nothing in this repository is normative or adopted. Statuses such as *Agreed* or *Recommended* are design positions of the AFDIS Digital Farm ID discussion, not EU requirements.
 
-This repository holds the draft **Architecture and Reference Framework (ARF) for the AFDIS Farm eID**: a credential that identifies an **agricultural holding (farm)** and lists its **fields**, issued by a national agricultural authority as a **PubEAA** in **SD-JWT VC** format to the farmer's **EUDI Wallet** (natural person, PID) or **European Business Wallet** (business, EBWOID).
+This repository holds the draft **Architecture and Reference Framework (ARF) for the AFDIS Digital Farm ID**: a credential that identifies an **agricultural holding (farm)** and lists its **fields**, issued by a national agricultural authority as a **PubEAA** in **SD-JWT VC** format to the farmer's **EUDI Wallet** (natural person, PID) or **European Business Wallet** (business, EBWOID).
 
-The Farm eID ARF is a **sector-specific profile of the EUDI Architecture and Reference Framework (v3.0.0) and eIDAS 2.0**, not an independent identity framework. It follows the structure of the EUDI ARF: a main document plus annexes.
+The Digital Farm ID ARF is a **sector-specific profile of the EUDI Architecture and Reference Framework (v3.0.0) and eIDAS 2.0**, not an independent identity framework. It follows the structure of the EUDI ARF: a main document plus annexes.
 
 ## Contents
 
@@ -14,7 +14,7 @@ The Farm eID ARF is a **sector-specific profile of the EUDI Architecture and Ref
 | ARF main document, chapters 1–10 | [`docs/arf/`](docs/arf/) |
 | Annex 1 — Glossary | [`docs/annexes/annex-1-glossary.md`](docs/annexes/annex-1-glossary.md) |
 | Annex 2 — High-level requirements | [`docs/annexes/annex-2-high-level-requirements.md`](docs/annexes/annex-2-high-level-requirements.md) |
-| Annex 3 — Farm eID attestation rulebook | [`docs/annexes/annex-3-attestation-rulebook.md`](docs/annexes/annex-3-attestation-rulebook.md) |
+| Annex 3 — Digital Farm ID attestation rulebook | [`docs/annexes/annex-3-attestation-rulebook.md`](docs/annexes/annex-3-attestation-rulebook.md) |
 | Annex 4 — Decision register | [`docs/annexes/annex-4-decision-register.md`](docs/annexes/annex-4-decision-register.md) |
 | Annex 5 — Open questions | [`docs/annexes/annex-5-open-questions.md`](docs/annexes/annex-5-open-questions.md) |
 

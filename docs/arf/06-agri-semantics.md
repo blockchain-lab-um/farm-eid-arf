@@ -12,7 +12,7 @@ This ARF therefore attaches **meaning to the credential type, not to each creden
 ## 6.1 Rules
 
 1. **In the credential:** opaque identifiers and **prefixed codes** only (`registry_ref: "si-gerk:1234567"`), never URLs. No `@context` claim, no `see_also` link lists.
-2. **Credential → semantics only via `vct`.** The non-resolvable URN `urn:eu:afdis:farm-eid:1` keys an entry in the **AFDIS catalogue**, which publishes per `vct` version a hash-pinned package:
+2. **Credential → semantics only via `vct`.** The non-resolvable URN `urn:eu:afdis:digital-farm-id:1` keys an entry in the **AFDIS catalogue**, which publishes per `vct` version a hash-pinned package:
     - attestation rulebook ([Annex 3](../annexes/annex-3-attestation-rulebook.md)),
     - SD-JWT VC type metadata,
     - JSON Schema,
@@ -25,7 +25,7 @@ This ARF therefore attaches **meaning to the credential type, not to each creden
 
 ```mermaid
 flowchart LR
-    C["Farm eID (SD-JWT VC)<br/>vct · farm_id · field_id<br/>registry_ref: si-gerk:…"]
+    C["Digital Farm ID (SD-JWT VC)<br/>vct · farm_id · field_id<br/>registry_ref: si-gerk:…"]
     K["AFDIS catalogue, per vct version<br/>rulebook · type metadata · JSON Schema<br/>JSON-LD context · vocabulary<br/>(sha-256 pinned)"]
     E["Agri ecosystem vocabularies<br/>AGROVOC · INSPIRE/LPIS · FIWARE<br/>SAREF4AGRI · DCAT-AP"]
     C -->|via vct| K
@@ -37,7 +37,7 @@ flowchart LR
 
 ## 6.2 Considered alternative
 
-**W3C VC Data Model 2.0 with JSON-LD, secured with SD-JWT** (VC-JOSE-COSE) would carry JSON-LD inside the credential. It is not a PubEAA common format in EUDI ARF v3.0.0, so it could only serve a non-qualified EAA option. Rejected for the Farm eID ([Annex 4](../annexes/annex-4-decision-register.md)).
+**W3C VC Data Model 2.0 with JSON-LD, secured with SD-JWT** (VC-JOSE-COSE) would carry JSON-LD inside the credential. It is not a PubEAA common format in EUDI ARF v3.0.0, so it could only serve a non-qualified EAA option. Rejected for the Digital Farm ID ([Annex 4](../annexes/annex-4-decision-register.md)).
 
 ## 6.3 Open points
 

@@ -1,8 +1,8 @@
-# 4. The Farm eID attestation
+# 4. The Digital Farm ID attestation
 
 ## 4.1 Nature and category
 
-The Farm eID is a credential holding a **nationally assigned farm identifier in an EU-defined format**, analogous to PID: issued nationally, expressed in a common EU language, verifiable across borders.
+The Digital Farm ID is a credential holding a **nationally assigned farm identifier in an EU-defined format**, analogous to PID: issued nationally, expressed in a common EU language, verifiable across borders.
 
 | Aspect | Position | Status |
 |---|---|---|
@@ -16,7 +16,7 @@ The Farm eID is a credential holding a **nationally assigned farm identifier in 
 
 | Claim | Meaning | Disclosure |
 |---|---|---|
-| `vct` | Credential type: `urn:eu:afdis:farm-eid:1` | Always |
+| `vct` | Credential type: `urn:eu:afdis:digital-farm-id:1` | Always |
 | `iss` | Issuer identifier (URI of the national agricultural authority) | Always |
 | `farm_id` | **The identifier** of the farm (holding), EU-defined format | Always |
 | `holding_nr` | National register number of the same holding (e.g. KMG-MID in Slovenia); a reference, never used for identity matching | Selectable |
@@ -54,7 +54,7 @@ Business farmer, SD-JWT VC claim names, before selective-disclosure encoding. No
 
 ```json
 {
-  "vct": "urn:eu:afdis:farm-eid:1",
+  "vct": "urn:eu:afdis:digital-farm-id:1",
   "iss": "https://issuer.example.si",
   "farm_id": "SI.AFDIS.FARM.000456",
   "holding_nr": "100234567",
@@ -69,7 +69,7 @@ Business farmer, SD-JWT VC claim names, before selective-disclosure encoding. No
   "iat": 1767225600,
   "exp": 1798761600,
   "cnf": { "jwk": "<wallet key>" },
-  "status": { "status_list": { "idx": 412, "uri": "https://status.example.si/farm-eid/1" } }
+  "status": { "status_list": { "idx": 412, "uri": "https://status.example.si/digital-farm-id/1" } }
 }
 ```
 
@@ -85,7 +85,7 @@ In SD-JWT VC every selectable claim and every `fields[]` element has its own sal
 
 ```mermaid
 flowchart LR
-    W["Farm eID in the wallet<br/>farm_id · farmer_binding · holding_nr<br/>fields[0] · fields[1] · fields[2]"]
+    W["Digital Farm ID in the wallet<br/>farm_id · farmer_binding · holding_nr<br/>fields[0] · fields[1] · fields[2]"]
     PA["Paying agency<br/>everything"]
     OC["Organic certifier<br/>farm_id · farmer_binding · fields[1]"]
     DS["Data space<br/>farm_id · farmer_binding"]
@@ -100,10 +100,10 @@ Optional **decoy digests** can hide how many fields a farm has; whether they are
 
 | Element | Question it answers for a verifier |
 |---|---|
-| Farm eID (signature, `iss`, `vct`) | Is this a valid attestation from an authorised issuer? |
+| Digital Farm ID (signature, `iss`, `vct`) | Is this a valid attestation from an authorised issuer? |
 | `farm_id` | Which farm is this about? |
 | `holding_nr` | What is this farm in the national register? |
 | `fields[]` | Does this field belong to this farm? |
 | `farmer_binding` | Who is entitled to this farm? |
 | `cnf` | Is the presenter the legitimate holder? |
-| Farmer identifier (in PID / EBWOID, not in the Farm eID) | Who is the farmer? |
+| Farmer identifier (in PID / EBWOID, not in the Digital Farm ID) | Who is the farmer? |

@@ -1,6 +1,6 @@
 # 7. Lifecycle
 
-**Rule:** `farm_id` and `field_id` persist; the credential is replaced. Every change of fields, holder, key or validity produces a **new Farm eID version**, and the old version is **revoked immediately**. Verifiers always see the current version. The annual cycle only sets the expiry date.
+**Rule:** `farm_id` and `field_id` persist; the credential is replaced. Every change of fields, holder, key or validity produces a **new Digital Farm ID version**, and the old version is **revoked immediately**. Verifiers always see the current version. The annual cycle only sets the expiry date.
 
 ## 7.1 States
 
@@ -21,9 +21,9 @@ stateDiagram-v2
 
 | # | Scenario | Before | After | Consequence |
 |---|---|---|---|---|
-| 1 | **Initial issuance** | Register: holding 100234567, fields 001–003 | v1 valid, fields 001–003 | One Farm eID per holding, fields from the register, bound to the holder's wallet key |
+| 1 | **Initial issuance** | Register: holding 100234567, fields 001–003 | v1 valid, fields 001–003 | One Digital Farm ID per holding, fields from the register, bound to the holder's wallet key |
 | 2 | **Field added or removed** (lease, purchase, split) | v1 fields 001–003 | v1 revoked · v2 fields 001–004 | New version issued, old one revoked at once |
-| 3 | **Field moves between farms** | Farm A v1 (001–003) · Farm B v1 (007) | Farm A v2 (001–002) · Farm B v2 (007, 003) | **Both** farms' Farm eIDs are reissued; the field keeps its `field_id` |
+| 3 | **Field moves between farms** | Farm A v1 (001–003) · Farm B v1 (007) | Farm A v2 (001–002) · Farm B v2 (007, 003) | **Both** farms' Digital Farm IDs are reissued; the field keeps its `field_id` |
 | 4 | **Change of holder** (inheritance, sale) | v2 holder X | v2 revoked · v3 holder Y | `farm_id` persists; the credential goes to the new holder's wallet |
 | 5 | **Annual renewal** | v1 exp 2027-01-01 | v2 exp 2028-01-01 | Issuer re-checks the register and reissues with a new validity period |
 | 6 | **Wallet replacement** | v1 bound to old key | v1 revoked · v2 bound to new key | Same content, new key |
@@ -49,4 +49,4 @@ Revocation is **per farm**. This is acceptable because a revoked version always 
 
 ## 7.4 Revocable, not short-lived
 
-The field list or holder can change before expiry, so the Farm eID is revocable with an annual expiry. EUDI ARF also allows short-lived credentials (≤ 24 h) without status lists as an alternative; that option is not followed here.
+The field list or holder can change before expiry, so the Digital Farm ID is revocable with an annual expiry. EUDI ARF also allows short-lived credentials (≤ 24 h) without status lists as an alternative; that option is not followed here.

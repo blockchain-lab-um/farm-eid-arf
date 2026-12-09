@@ -2,7 +2,7 @@
 
 ## 8.1 Two governance layers
 
-eIDAS answers *"is this a recognised PubEAA provider?"*; AFDIS answers *"may it issue Farm eIDs?"*.
+eIDAS answers *"is this a recognised PubEAA provider?"*; AFDIS answers *"may it issue Digital Farm IDs?"*.
 
 | Layer | Who | What |
 |---|---|---|
@@ -36,7 +36,7 @@ DG AGRI's legal role in approving or withdrawing issuer eligibility still has to
 
 | Aspect | Position |
 |---|---|
-| Revocation authority | The national Farm eID issuer |
+| Revocation authority | The national Digital Farm ID issuer |
 | Status publication | Issuer or its authorised operator |
 | Status format | Common EUDI-compatible status list |
 | Issuer discovery | Trusted lists + AFDIS authorisation |
@@ -44,7 +44,7 @@ DG AGRI's legal role in approving or withdrawing issuer eligibility still has to
 
 ## 8.4 Status validation
 
-The verifier **checks status on every presentation**, using a cached, authenticated status list. The maximum status-list age is set by risk assessment. If no fresh status is available, the verifier **rejects** the presentation (fail-closed). There is **no public, searchable list** of farmers or fields. See requirement `FEID-REV-001` in [Annex 2](../annexes/annex-2-high-level-requirements.md).
+The verifier **checks status on every presentation**, using a cached, authenticated status list. The maximum status-list age is set by risk assessment. If no fresh status is available, the verifier **rejects** the presentation (fail-closed). There is **no public, searchable list** of farmers or fields. See requirement `DFID-REV-001` in [Annex 2](../annexes/annex-2-high-level-requirements.md).
 
 ## 8.5 Catalogue
 

@@ -2,14 +2,14 @@
 
 ## 5.1 Logical layers
 
-The Farm eID ARF extends the EUDI ARF in six logical layers. These are responsibilities, not six deployed systems.
+The Digital Farm ID ARF extends the EUDI ARF in six logical layers. These are responsibilities, not six deployed systems.
 
 | # | Layer | Content |
 |---|---|---|
 | 6 | Applications and relying parties | Agricultural administration, CAP services, data spaces, supply chains |
 | 5 | Verification and interoperability | Credential verification, identity matching, cross-border trust |
 | 4 | Wallet and presentation | EUDI Wallet / EBW, credential storage, holder binding |
-| 3 | Credential issuance and lifecycle | Farm eID issuance, renewal, reissuance, revocation |
+| 3 | Credential issuance and lifecycle | Digital Farm ID issuance, renewal, reissuance, revocation |
 | 2 | Authoritative agricultural sources | Holding register, LPIS / IACS, land parcel register |
 | 1 | Identity and trust foundation | PID, EBWOID, eIDAS trust services, national authorities |
 
@@ -18,13 +18,13 @@ The Farm eID ARF extends the EUDI ARF in six logical layers. These are responsib
 ```mermaid
 flowchart LR
     REG[("National agricultural<br/>registers")]
-    ISS["Farm eID issuer<br/>(national agricultural authority)"]
+    ISS["Digital Farm ID issuer<br/>(national agricultural authority)"]
     STS["Status service<br/>(status lists)"]
     W["Holder wallet<br/>EUDI Wallet / EBW"]
     V["Verifier"]
     TL["eIDAS trusted lists<br/>+ AFDIS issuer registry & catalogue"]
     REG -->|holding, fields, holder| ISS
-    ISS -->|OpenID4VCI: Farm eID| W
+    ISS -->|OpenID4VCI: Digital Farm ID| W
     ISS -->|publishes| STS
     W -->|OpenID4VP: presentation| V
     V -->|issuer trust| TL
@@ -43,14 +43,14 @@ flowchart LR
 
 Credentials and datasets travel on **separate channels**:
 
-- **Channel 1 — wallet ↔ verifier:** the wallet presents small, signed attestations (PID or EBWOID, Farm eID, other EAAs) via OpenID4VP.
+- **Channel 1 — wallet ↔ verifier:** the wallet presents small, signed attestations (PID or EBWOID, Digital Farm ID, other EAAs) via OpenID4VP.
 - **Channel 2 — connector ↔ connector:** full datasets (sensor readings, crop records) move between data space connectors under the Dataspace Protocol (contract and transfer), **never through the wallet**.
 
 ```mermaid
 flowchart LR
     subgraph Wallet["Farmer's wallet (EUDI Wallet or EBW)"]
         PID["PID / EBWOID"]
-        FE["Farm eID"]
+        FE["Digital Farm ID"]
         BIO["Bio/Eco certificate EAA"]
         MEM["Data space membership EAA"]
     end
@@ -99,4 +99,4 @@ Example Bio/Eco certificate EAA (illustrative `vct`):
 }
 ```
 
-**Verifier join:** the certificate's `farm_id` must equal the presented Farm eID's `farm_id`, and each disclosed certified field must appear in that Farm eID's `fields[]`. A data consumer then requests the datasets for that `field_id` over the connector.
+**Verifier join:** the certificate's `farm_id` must equal the presented Digital Farm ID's `farm_id`, and each disclosed certified field must appear in that Digital Farm ID's `fields[]`. A data consumer then requests the datasets for that `field_id` over the connector.
